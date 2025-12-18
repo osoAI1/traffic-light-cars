@@ -1,0 +1,129 @@
+<!-- index.html - Professional Version -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Traffic Control System</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1><i class="fas fa-traffic-light"></i> Smart Traffic Control System</h1>
+            <p>Real-time traffic monitoring and control dashboard</p>
+            <div class="real-time-indicator">
+                <div class="pulse-dot"></div>
+                <span>LIVE</span>
+            </div>
+        </header>
+
+        <!-- Main Dashboard -->
+        <div class="dashboard-grid">
+            <!-- Left Column: Traffic Lights -->
+            <div class="traffic-section">
+                <h2 class="section-title">
+                    <i class="fas fa-signal"></i> Traffic Signal Status
+                </h2>
+                <div class="lights-container">
+                    <div class="direction-lights">
+                        <h3 class="direction-title">North-South Route</h3>
+                        <div class="light-housing">
+                            <div id="ns-red" class="light"></div>
+                            <div id="ns-yellow" class="light"></div>
+                            <div id="ns-green" class="light"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="direction-lights">
+                        <h3 class="direction-title">East-West Route</h3>
+                        <div class="light-housing">
+                            <div id="ew-red" class="light"></div>
+                            <div id="ew-yellow" class="light"></div>
+                            <div id="ew-green" class="light"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Controls & Status -->
+            <div class="controls-section">
+                <h2 class="section-title">
+                    <i class="fas fa-tachometer-alt"></i> System Controls
+                </h2>
+                
+                <div class="status-cards">
+                    <div class="status-card">
+                        <h3>Current State</h3>
+                        <p id="state">NS_GREEN</p>
+                    </div>
+                    <div class="status-card">
+                        <h3>Time Remaining</h3>
+                        <p id="timer">10s</p>
+                    </div>
+                </div>
+
+                <div class="traffic-counts">
+                    <div class="traffic-count ns">
+                        <h4>North-South Vehicles</h4>
+                        <div class="count" id="ns-cars">10</div>
+                        <div class="trend" id="ns-trend">↗ Moderate</div>
+                    </div>
+                    <div class="traffic-count ew">
+                        <h4>East-West Vehicles</h4>
+                        <div class="count" id="ew-cars">5</div>
+                        <div class="trend" id="ew-trend">→ Low</div>
+                    </div>
+                </div>
+
+                <div class="control-buttons">
+                    <button class="btn btn-emergency" onclick="emergency()">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        Emergency Mode
+                    </button>
+                    <button class="btn btn-resume" onclick="resume()">
+                        <i class="fas fa-play-circle"></i>
+                        Resume Normal Operation
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="charts-section">
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h3><i class="fas fa-chart-line"></i> Signal State History</h3>
+                    <div class="chart-stats">
+                        <span class="stat-badge" style="color: var(--accent-green);">NS Green</span>
+                        <span class="stat-badge" style="color: var(--accent-blue);">EW Green</span>
+                    </div>
+                </div>
+                <canvas id="stateChart"></canvas>
+            </div>
+
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h3><i class="fas fa-car"></i> Traffic Density</h3>
+                    <div class="chart-stats">
+                        <span class="stat-badge" style="color: var(--accent-red);">NS Traffic</span>
+                        <span class="stat-badge" style="color: var(--accent-yellow);">EW Traffic</span>
+                    </div>
+                </div>
+                <canvas id="trafficChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Smart Traffic Control System v2.0 | Last Updated: <span id="current-time"></span></p>
+            <p>Monitoring traffic flow in real-time with adaptive signal control</p>
+        </footer>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
